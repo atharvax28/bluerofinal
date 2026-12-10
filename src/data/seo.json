@@ -1,0 +1,37 @@
+{
+  "origin": "https://bluerobombay.vercel.app",
+  "siteName": "Bluero",
+  "image": "/assets/branding/og-image.jpg",
+  "routes": {
+    "/": {
+      "title": "Bluero | Bombay's first loaded potato bar",
+      "description": "Turkish jacket potatoes, whipped to order and piled with your toppings. Build your own at a Bluero pop-up in Mumbai.",
+      "h1": "Bluero",
+      "intro": "Where dreams come alive. Bombay's first loaded potato bar: a baked jacket potato, whipped with butter and cheese, topped your way."
+    },
+    "/make-your-own": {
+      "title": "Build your own | Bluero",
+      "description": "Pick your size, butter and toppings and watch your cup fill up, then add it to your bag or send it to us on WhatsApp.",
+      "h1": "Make your own",
+      "intro": "One product, infinite combinations. Choose a size, a butter and as many toppings as you like."
+    },
+    "/dreams": {
+      "title": "Tell us your wildest dream | Bluero",
+      "description": "Everyone has a dream, even the ones people call crazy. Write yours down, then pull the lever to read what others have written.",
+      "h1": "Tell us your wildest dream.",
+      "intro": "Write your dream down and pull the lever to read what others have written."
+    },
+    "/locations": {
+      "title": "Find Bluero in Mumbai | Address and opening hours",
+      "description": "Find Bluero in Mumbai: our address and opening hours, plus where we pop up next on Instagram.",
+      "h1": "Find us",
+      "intro": "Our address and opening hours for Bluero in Mumbai."
+    },
+    "/contact": {
+      "title": "Contact Bluero | Email, phone, Instagram",
+      "description": "Email hello@guidebluero.com, call +91 98196 01474 or message @bluero.bombay on Instagram.",
+      "h1": "Contact us",
+      "intro": "Email hello@guidebluero.com, call +91 98196 01474, or find us on Instagram at @bluero.bombay."
+    }
+  }
+}

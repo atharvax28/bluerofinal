@@ -1,0 +1,54 @@
+{
+  "headers": [
+    {
+      "source": "/",
+      "headers": [
+        { "key": "Link", "value": "</sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </md/index.md>; rel=\"alternate\"; type=\"text/markdown\"" },
+        { "key": "Vary", "value": "Accept" }
+      ]
+    },
+    { "source": "/make-your-own", "headers": [{ "key": "Vary", "value": "Accept" }] },
+    { "source": "/dreams", "headers": [{ "key": "Vary", "value": "Accept" }] },
+    { "source": "/locations", "headers": [{ "key": "Vary", "value": "Accept" }] },
+    { "source": "/contact", "headers": [{ "key": "Vary", "value": "Accept" }] },
+    {
+      "source": "/md/(.*)",
+      "headers": [
+        { "key": "Content-Type", "value": "text/markdown; charset=utf-8" },
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/careers",
+      "destination": "/#careers",
+      "permanent": false
+    },
+    {
+      "source": "/jobs",
+      "destination": "/#careers",
+      "permanent": false
+    },
+    {
+      "source": "/internships",
+      "destination": "/#careers",
+      "permanent": false
+    },
+    {
+      "source": "/learn-with-us",
+      "destination": "/#careers",
+      "permanent": false
+    },
+    {
+      "source": "/franchise",
+      "destination": "/#careers",
+      "permanent": false
+    },
+    {
+      "source": "/partner-with-us",
+      "destination": "/#careers",
+      "permanent": false
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand — royal blue, sampled from the real Bluero logo/packaging */
+  --color-brand-blue: #1b2fc4;
+  --color-brand-blue-deep: #101d84;
+  --color-brand-blue-tint: #eef0fb;
+
+  /* Neutrals carry 70-90% of the page */
+  --color-brand-cream: #f6f4ee;
+  --color-brand-white: #ffffff;
+  --color-brand-ink: #14161a;
+  --color-brand-muted: #6b6f76;
+  --color-brand-border: #e5e1d6;
+
+  --spacing-site: clamp(24px, 8vw, 100px);
+
+  --radius-card: 20px;
+  --radius-pill: 999px;
+
+  /* Poppins is the primary face, Asap Condensed the display face (and every written "Bluero"). "mono" is only used for small spaced labels and
+     numbers, so it is Poppins too (tabular figures) instead of a third family. */
+  --font-display: "Asap Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-sans: "Poppins", system-ui, -apple-system, sans-serif;
+  --font-mono: "Poppins", system-ui, sans-serif;
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-gallery: marquee 40s linear infinite;
+  --animate-marquee-reverse: marquee-reverse 40s linear infinite;
+
+  @keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+  }
+
+  @keyframes marquee-reverse {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0%); }
+  }
+}
+
+/* Deck identity: electric blue sliding to midnight. Used on a few "chapter" bands only. */
+/* full screen that matches what is actually visible: 100vh is the *largest* viewport on phones, so anything pinned
+   to its bottom ends up under the browser bar. svh is the visible one; old browsers keep the 100vh fallback. */
+.stage-screen {
+  height: 100vh;
+}
+@supports (height: 100svh) {
+  .stage-screen {
+    height: 100svh;
+  }
+}
+
+/* press feedback: every tappable control shrinks 3% while held. transform only, 120ms, ease-out. */
+@utility press {
+  transition-property: transform, background-color, border-color, color, box-shadow;
+  transition-duration: 120ms;
+  transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+@keyframes tick-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes badge-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+@keyframes route-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@utility band-blue {
+  background-image: linear-gradient(115deg, #2236d6 0%, #141f95 48%, #0a1155 100%);
+  color: #fff;
+}
+
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-brand-cream text-brand-ink font-sans antialiased selection:bg-brand-blue selection:text-brand-white;
+    overflow-x: hidden;
+  }
+
+  /* Display type rhythm from the reference portfolio: tight tracking, tight leading */
+  h1, h2, h3 {
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-blue);
+    outline-offset: 2px;
+  }
+
+  /* Sticky header clears when anchor-jumping */
+  section[id] {
+    scroll-margin-top: 84px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .animate-marquee,
+    .animate-gallery,
+    .animate-marquee-reverse {
+      animation: none;
+    }
+  }
+}
+
+
+/* Hero on phones. The bowl is big (76% of the width, capped by the visible height), sits under the wordmark and above
+   the bottom edge, and the script lifts it clear of the chapter copy later. */
+@media (max-width: 767px) {
+  #home img { filter: none !important; }
+  #home { --bowl: min(76vw, 44svh) !important; }
+  .hs-bowl {
+    top: max(calc(18.5rem + var(--bowl) / 2), min(60svh, calc(100svh - 5rem - var(--bowl) / 2))) !important;
+  }
+  .hs-copy { bottom: max(4.5rem, env(safe-area-inset-bottom)) !important; }
+}
+/* short phones: tighter copy so the bowl keeps its size */
+@media (max-width: 767px) and (max-height: 720px) {
+  .hs-title { font-size: 1.5rem; line-height: 1.15; margin-bottom: 0.5rem; }
+  .hs-body { font-size: 13px; line-height: 1.45; }
+}
+@media (max-width: 767px) and (max-height: 560px) {
+  .hs-body { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+}
+/* phone held sideways: wide but only ~375-430px tall */
+@media (min-width: 768px) and (max-height: 520px) {
+  #home { --bowl: min(30vw, 54svh) !important; }
+  .hs-copy { top: 18% !important; width: min(34vw, 420px) !important; }
+  .hs-title { font-size: 1.6rem; line-height: 1.15; margin-bottom: 0.5rem; }
+  .hs-body { font-size: 13px; line-height: 1.45; }
+  .hs-bullets { display: none; }
+}
+
+/* Scroll reveals, as CSS scroll-driven animations: the browser runs them from the scroll position, off the main thread.
+   Set --rv-x / --rv-y / --rv-r / --rv-s per element for where it comes from; browsers without support get RevealFallback. */
+@keyframes rv-in {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--rv-x, 0px), var(--rv-y, 0px), 0) rotate(var(--rv-r, 0deg)) scale(var(--rv-s, 1));
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0px, 0px, 0) rotate(var(--rv-r, 0deg)) scale(1);
+  }
+}
+@layer components {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .rv {
+        animation: rv-in linear both;
+        animation-duration: auto;
+        animation-timeline: view();
+        animation-range: entry 5% entry 60%;
+      }
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-rv-js] .rv {
+      opacity: 0;
+      transform: translate3d(var(--rv-x, 0px), var(--rv-y, 0px), 0) rotate(var(--rv-r, 0deg)) scale(var(--rv-s, 1));
+      transition: opacity 0.6s cubic-bezier(0.23, 1, 0.32, 1), transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    html[data-rv-js] .rv.rv-in {
+      opacity: 1;
+      transform: translate3d(0px, 0px, 0) rotate(var(--rv-r, 0deg)) scale(1);
+    }
+  }
+}
+
+/* Toppings dropping into the cup on Make your own: each piece falls in, overshoots a hair and settles. Pieces are
+   mounted one topping at a time, so the order they arrive in is the order they were picked. */
+@keyframes top-drop {
+  0% { opacity: 0; transform: scale(0.94); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .top-drop {
+    animation: top-drop 520ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+}
+
+/* Hero extras: a one-time staged entrance on load (opacity and a small rise, ease-out). Reduced motion gets none. */
+@keyframes hx-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hx-in {
+    animation: hx-in 500ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+}
+
+/* Smooth cursor (src/components/ui/smooth-cursor.tsx) adds this class to <html> only while it is running. It hides the
+   system cursor, except over text fields, which keep the I-beam. */
+html.smooth-cursor,
+html.smooth-cursor * {
+  cursor: none !important;
+}
+html.smooth-cursor :is(input, textarea, select, [contenteditable="true"]) {
+  cursor: text !important;
+}

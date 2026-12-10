@@ -1,0 +1,51 @@
+/* Poppins (body) and Asap Condensed (display, and every written "Bluero"). Self-hosted from /assets/fonts.
+   Semibold (600) is deliberately mapped to the Bold file, so every semibold label and subtext renders as Poppins Bold. */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/poppins-latin-400-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/assets/fonts/poppins-latin-500-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url(/assets/fonts/poppins-latin-700-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 800 900;
+  font-display: swap;
+  src: url(/assets/fonts/poppins-latin-800-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Asap Condensed';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/assets/fonts/asap-condensed-latin-700-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Asap Condensed';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/assets/fonts/asap-condensed-latin-800-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Asap Condensed';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(/assets/fonts/asap-condensed-latin-900-normal.woff2) format('woff2');
+}
