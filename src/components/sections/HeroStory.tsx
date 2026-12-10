@@ -299,7 +299,7 @@ export const HeroStory: React.FC = () => {
     return (
       <section id="home" data-nav-dark className="relative overflow-hidden px-site py-20 text-center text-white" style={{ backgroundImage: GRADIENT }}>
         <h1 className="font-display font-black uppercase text-[clamp(3rem,13vw,9rem)] tracking-[-0.01em] leading-[0.9]">Bluero</h1>
-        <img src="/assets/bowls-0025cc-flat/bowl-top.webp" width={940} height={887} alt="A loaded Bluero Kumpir in its cup" className="mx-auto mt-8 w-[min(70vw,420px)] h-auto" />
+        <img src="/assets/bowls-hero/bowl-top.webp" width={940} height={887} alt="A loaded Bluero Kumpir in its cup" className="mx-auto mt-8 w-[min(70vw,420px)] h-auto" />
         <p className="mt-6 text-white/80">Where dreams come alive.</p>
         <Link to="/make-your-own" className="mt-6 inline-block rounded-pill bg-white px-6 py-3 font-bold text-brand-blue">
           Make your own
@@ -310,7 +310,7 @@ export const HeroStory: React.FC = () => {
 
   // The three text pieces, then where each layout variant puts them (desktop only; phones stack them at the top).
   const firstPhoto = variant === 1 ? "bowl-top" : "bowl-topdown"; // layout 1: three-quarter photo; layouts 2-5: the original top-down one (no blue in it, so not recoloured)
-  const firstDir = variant === 1 ? "/assets/bowls-0025cc-flat" : "/assets/photos";
+  const firstDir = variant === 1 ? "/assets/bowls-hero" : "/assets/photos";
   const theme = THEMES[variant - 1];
   const br = variant === 2 ? "hidden" : "max-md:hidden";
   const headSize = [
@@ -425,8 +425,8 @@ export const HeroStory: React.FC = () => {
             {variant === 1 && <BowlGlow setRef={set("glow2")} />}
             <img
               ref={set("side")}
-              src={ready ? "/assets/bowls-0025cc-flat/bowl-side.webp" : undefined}
-              srcSet={ready ? "/assets/bowls-0025cc-flat/bowl-side-640.webp 640w, /assets/bowls-0025cc-flat/bowl-side.webp 1148w" : undefined}
+              src={ready ? "/assets/bowls-hero/bowl-side.webp" : undefined}
+              srcSet={ready ? "/assets/bowls-hero/bowl-side-640.webp 640w, /assets/bowls-hero/bowl-side.webp 1148w" : undefined}
               sizes="min(54vw, 46vh)"
               width={1148}
               height={919}

@@ -44,7 +44,7 @@ const heroShell =
   `@media (min-width:768px){[data-shell] .hs-bowl{transform:translate(-50%,calc(-50% + -2vh))}}</style>` +
   `<div aria-hidden="true" data-shell class="stage-screen overflow-hidden" style="background-image:${GRADIENT}">` +
   `<div class="hs-bowl absolute left-1/2 top-[46%] w-[var(--bowl)] aspect-square">` +
-  `<img src="/assets/bowls-0025cc-flat/bowl-top.webp" srcset="/assets/bowls-0025cc-flat/bowl-top-640.webp 640w, /assets/bowls-0025cc-flat/bowl-top.webp 940w" sizes="min(54vw, 46vh)" width="940" height="887" fetchpriority="high" decoding="async" alt="" ` +
+  `<img src="/assets/bowls-hero/bowl-top.webp" srcset="/assets/bowls-hero/bowl-top-640.webp 640w, /assets/bowls-hero/bowl-top.webp 940w" sizes="min(54vw, 46vh)" width="940" height="887" fetchpriority="high" decoding="async" alt="" ` +
   `class="absolute left-1/2 top-1/2 w-[104%] max-w-none h-auto drop-shadow-[0_24px_30px_rgba(0,0,40,0.45)]" style="transform:translate(-50%,-50%)" />` +
   `</div></div>`;
 
